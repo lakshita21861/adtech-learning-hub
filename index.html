@@ -1,0 +1,1311 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AdTech &amp; Publisher Monetization Learning Hub</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Inter', sans-serif; }
+    h1, h2, h3, h4, h5, h6 { font-family: 'Poppins', sans-serif; }
+    
+    html, body { height: 100%; margin: 0; }
+    
+    .glass-card {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
+    }
+    
+    .glass-dark {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .gradient-bg {
+      background: linear-gradient(135deg, #C9BEFF 0%, #E8E4FF 50%, #F5F3FF 100%);
+    }
+    
+    .hero-gradient {
+      background: linear-gradient(135deg, #C9BEFF 0%, #A78BFA 50%, #8B5CF6 100%);
+    }
+    
+    .floating-shape {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(40px);
+      opacity: 0.6;
+      animation: float 8s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(5deg); }
+    }
+    
+    @keyframes pulse-slow {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.1); opacity: 0.7; }
+    }
+    
+    @keyframes slide-up {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .animate-slide-up {
+      animation: slide-up 0.6s ease-out forwards;
+    }
+    
+    .metric-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(139, 92, 246, 0.2);
+    }
+    
+    .nav-link:hover {
+      color: #8B5CF6;
+      transform: translateX(4px);
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+    }
+    
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid #8B5CF6;
+      color: #7C3AED;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-secondary:hover {
+      background: #8B5CF6;
+      color: white;
+    }
+    
+    .flow-arrow {
+      animation: flow 2s ease-in-out infinite;
+    }
+    
+    @keyframes flow {
+      0%, 100% { opacity: 0.5; transform: translateX(0); }
+      50% { opacity: 1; transform: translateX(5px); }
+    }
+    
+    .bid-animation {
+      animation: bid 1.5s ease-in-out infinite;
+    }
+    
+    @keyframes bid {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      50% { transform: scale(1.05); opacity: 1; }
+      100% { transform: scale(0.95); opacity: 0.7; }
+    }
+    
+    .quiz-option {
+      transition: all 0.3s ease;
+    }
+    
+    .quiz-option:hover:not(.selected):not(.correct):not(.incorrect) {
+      background: rgba(139, 92, 246, 0.1);
+      border-color: #8B5CF6;
+    }
+    
+    .quiz-option.selected {
+      background: rgba(139, 92, 246, 0.2);
+      border-color: #8B5CF6;
+    }
+    
+    .quiz-option.correct {
+      background: rgba(34, 197, 94, 0.2);
+      border-color: #22C55E;
+    }
+    
+    .quiz-option.incorrect {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: #EF4444;
+    }
+    
+    .progress-bar {
+      background: linear-gradient(90deg, #8B5CF6 0%, #A78BFA 100%);
+      transition: width 0.5s ease;
+    }
+    
+    .scroll-smooth {
+      scroll-behavior: smooth;
+    }
+    
+    .section-title {
+      background: linear-gradient(135deg, #7C3AED 0%, #8B5CF6 50%, #A78BFA 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .music-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1000;
+    }
+    
+    .ecosystem-flow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    
+    .flow-item {
+      background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+    
+    .comparison-table {
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+    
+    .comparison-table th,
+    .comparison-table td {
+      padding: 16px;
+      text-align: left;
+    }
+    
+    .tab-btn {
+      transition: all 0.3s ease;
+    }
+    
+    .tab-btn.active {
+      background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+      color: white;
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full gradient-bg scroll-smooth overflow-auto"><!-- Music Control Button --> <button id="musicBtn" class="music-btn glass-card p-3 rounded-full hover:scale-110 transition-all duration-300 flex items-center gap-2"> <i data-lucide="volume-2" id="musicIcon" class="w-5 h-5 text-purple-600"></i> <span id="musicText" class="text-sm font-medium text-purple-600 hidden sm:inline">Play Music</span> </button> <!-- Navigation -->
+  <nav class="glass-card fixed top-0 left-0 right-0 z-50 px-6 py-4 hidden lg:block">
+   <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <div class="flex items-center gap-3">
+     <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-purple-700 flex items-center justify-center"><i data-lucide="monitor" class="w-6 h-6 text-white"></i>
+     </div><span class="font-bold text-xl text-purple-800">AdTech Hub</span>
+    </div>
+    <div class="flex items-center gap-8"><a href="#ecosystem" class="nav-link text-gray-700 font-medium transition-all duration-300">Ecosystem</a> <a href="#analytics" class="nav-link text-gray-700 font-medium transition-all duration-300">Analytics</a> <a href="#metrics" class="nav-link text-gray-700 font-medium transition-all duration-300">Metrics</a> <a href="#programmatic" class="nav-link text-gray-700 font-medium transition-all duration-300">Programmatic</a> <a href="#header-bidding" class="nav-link text-gray-700 font-medium transition-all duration-300">Header Bidding</a> <a href="#ai" class="nav-link text-gray-700 font-medium transition-all duration-300">AI</a> <a href="#quiz" class="btn-primary px-5 py-2 rounded-lg text-white font-medium">Take Quiz</a>
+    </div>
+   </div>
+  </nav><!-- Mobile Navigation -->
+  <div class="lg:hidden fixed top-0 left-0 right-0 z-50 glass-card px-4 py-3">
+   <div class="flex items-center justify-between">
+    <div class="flex items-center gap-2">
+     <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-500 to-purple-700 flex items-center justify-center"><i data-lucide="monitor" class="w-4 h-4 text-white"></i>
+     </div><span class="font-bold text-lg text-purple-800">AdTech Hub</span>
+    </div><button id="mobileMenuBtn" class="p-2"> <i data-lucide="menu" class="w-6 h-6 text-purple-700"></i> </button>
+   </div>
+  </div><!-- Mobile Menu -->
+  <div id="mobileMenu" class="lg:hidden fixed inset-0 z-40 hidden">
+   <div class="absolute inset-0 bg-black/50" onclick="toggleMobileMenu()"></div>
+   <div class="absolute right-0 top-0 bottom-0 w-72 glass-card p-6 pt-16">
+    <div class="flex flex-col gap-4"><a href="#ecosystem" onclick="toggleMobileMenu()" class="nav-link text-gray-700 font-medium py-2">Ecosystem</a> <a href="#analytics" onclick="toggleMobileMenu()" class="nav-link text-gray-700 font-medium py-2">Analytics</a> <a href="#metrics" onclick="toggleMobileMenu()" class="nav-link text-gray-700 font-medium py-2">Metrics</a> <a href="#programmatic" onclick="toggleMobileMenu()" class="nav-link text-gray-700 font-medium py-2">Programmatic</a> <a href="#header-bidding" onclick="toggleMobileMenu()" class="nav-link text-gray-700 font-medium py-2">Header Bidding</a> <a href="#ai" onclick="toggleMobileMenu()" class="nav-link text-gray-700 font-medium py-2">AI</a> <a href="#quiz" onclick="toggleMobileMenu()" class="btn-primary px-5 py-3 rounded-lg text-white font-medium text-center mt-4">Take Quiz</a>
+    </div>
+   </div>
+  </div><!-- Hero Section -->
+  <section class="hero-gradient min-h-screen relative overflow-hidden pt-20 lg:pt-0"><!-- Animated Background Shapes -->
+   <div class="floating-shape w-64 h-64 bg-purple-300 top-10 left-10" style="animation-delay: 0s;"></div>
+   <div class="floating-shape w-48 h-48 bg-indigo-300 top-1/3 right-20" style="animation-delay: 2s;"></div>
+   <div class="floating-shape w-56 h-56 bg-violet-300 bottom-20 left-1/4" style="animation-delay: 4s;"></div>
+   <div class="floating-shape w-40 h-40 bg-purple-200 bottom-1/3 right-1/3" style="animation-delay: 1s;"></div>
+   <div class="relative z-10 max-w-7xl mx-auto px-6 py-20 lg:py-32 flex flex-col lg:flex-row items-center gap-12">
+    <div class="flex-1 text-center lg:text-left">
+     <h1 id="mainTitle" class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight animate-slide-up">AdTech &amp; Publisher Monetization Guide</h1>
+     <p id="subtitle" class="text-lg md:text-xl text-white/90 mb-8 max-w-2xl animate-slide-up" style="animation-delay: 0.2s;">Master the digital advertising ecosystem. Learn programmatic advertising, header bidding, and publisher monetization metrics based on IAB standards.</p>
+     <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start animate-slide-up" style="animation-delay: 0.4s;"><a href="#ecosystem" class="btn-primary px-8 py-4 rounded-xl text-white font-semibold text-lg flex items-center justify-center gap-2"> <i data-lucide="book-open" class="w-5 h-5"></i> Learn AdTech Basics </a> <a href="#quiz" class="btn-secondary px-8 py-4 rounded-xl font-semibold text-lg flex items-center justify-center gap-2"> <i data-lucide="brain" class="w-5 h-5"></i> Start Quiz </a>
+     </div>
+    </div>
+    <div class="flex-1 w-full max-w-xl animate-slide-up" style="animation-delay: 0.6s;">
+     <div class="glass-dark rounded-2xl p-4 shadow-2xl">
+      <div class="aspect-video rounded-xl overflow-hidden"><iframe class="w-full h-full" src="https://www.youtube.com/embed/5Yt9tFQq9E0" title="AdTech Explainer Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <p class="text-white/80 text-center mt-4 text-sm">📺 Introduction to Programmatic Advertising</p>
+     </div>
+    </div>
+   </div><!-- Scroll Indicator -->
+   <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce"><i data-lucide="chevron-down" class="w-8 h-8 text-white/70"></i>
+   </div>
+  </section><!-- AdTech Ecosystem Section -->
+  <section id="ecosystem" class="py-20 px-6">
+   <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16">
+     <h2 class="text-3xl md:text-4xl font-bold section-title mb-4">AdTech Ecosystem</h2>
+     <p class="text-gray-600 text-lg max-w-2xl mx-auto">Understanding the key players and technologies in digital advertising</p>
+    </div><!-- Flow Diagram -->
+    <div class="glass-card rounded-2xl p-8 mb-12">
+     <h3 class="text-xl font-bold text-purple-800 mb-6 text-center">How Digital Advertising Works</h3>
+     <div class="ecosystem-flow">
+      <div class="flow-item">
+       👤 User
+      </div><i data-lucide="arrow-right" class="w-6 h-6 text-purple-500 flow-arrow hidden sm:block"></i>
+      <div class="flow-item">
+       📄 Publisher Website
+      </div><i data-lucide="arrow-right" class="w-6 h-6 text-purple-500 flow-arrow hidden sm:block"></i>
+      <div class="flow-item">
+       🖥️ Ad Server
+      </div><i data-lucide="arrow-right" class="w-6 h-6 text-purple-500 flow-arrow hidden sm:block"></i>
+      <div class="flow-item">
+       🔄 Ad Exchange
+      </div><i data-lucide="arrow-right" class="w-6 h-6 text-purple-500 flow-arrow hidden sm:block"></i>
+      <div class="flow-item">
+       💰 Advertiser Bid
+      </div><i data-lucide="arrow-right" class="w-6 h-6 text-purple-500 flow-arrow hidden sm:block"></i>
+      <div class="flow-item">
+       ✅ Ad Served
+      </div>
+     </div>
+    </div><!-- Ecosystem Cards -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"><!-- Publisher -->
+     <div class="glass-card rounded-2xl p-6 metric-card transition-all duration-300">
+      <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center mb-4"><i data-lucide="globe" class="w-7 h-7 text-white"></i>
+      </div>
+      <h3 class="text-xl font-bold text-gray-800 mb-2">Publisher</h3>
+      <p class="text-gray-600 mb-4">A website owner or app developer who provides ad inventory (ad space) to display advertisements to their audience.</p>
+      <div class="bg-blue-50 rounded-lg p-3">
+       <p class="text-sm text-blue-700"><strong>Example:</strong> News websites like CNN, blogs, mobile apps that show ads to users.</p>
+      </div>
+     </div><!-- Advertiser -->
+     <div class="glass-card rounded-2xl p-6 metric-card transition-all duration-300">
+      <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center mb-4"><i data-lucide="megaphone" class="w-7 h-7 text-white"></i>
+      </div>
+      <h3 class="text-xl font-bold text-gray-800 mb-2">Advertiser</h3>
+      <p class="text-gray-600 mb-4">A company or brand that wants to promote their products/services by purchasing ad inventory to reach potential customers.</p>
+      <div class="bg-green-50 rounded-lg p-3">
+       <p class="text-sm text-green-700"><strong>Example:</strong> Nike, Amazon, Coca-Cola buying ad space to show their products.</p>
+      </div>
+     </div><!-- Ad Network -->
+     <div class="glass-card rounded-2xl p-6 metric-card transition-all duration-300">
+      <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-yellow-500 to-orange-500 flex items-center justify-center mb-4"><i data-lucide="network" class="w-7 h-7 text-white"></i>
+      </div>
+      <h3 class="text-xl font-bold text-gray-800 mb-2">Ad Network</h3>
+      <p class="text-gray-600 mb-4">A company that aggregates ad inventory from multiple publishers and sells it to advertisers, acting as an intermediary.</p>
+      <div class="bg-yellow-50 rounded-lg p-3">
+       <p class="text-sm text-yellow-700"><strong>Example:</strong> Google Display Network, AdColony, Unity Ads.</p>
+      </div>
+     </div><!-- SSP -->
+     <div class="glass-card rounded-2xl p-6 metric-card transition-all duration-300">
+      <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center mb-4"><i data-lucide="upload" class="w-7 h-7 text-white"></i>
+      </div>
+      <h3 class="text-xl font-bold text-gray-800 mb-2">Supply Side Platform (SSP)</h3>
+      <p class="text-gray-600 mb-4">A technology platform that helps publishers manage, sell, and optimize their ad inventory through automated auctions.</p>
+      <div class="bg-purple-50 rounded-lg p-3">
+       <p class="text-sm text-purple-700"><strong>Example:</strong> Google Ad Manager, Magnite, PubMatic, OpenX.</p>
+      </div>
+     </div><!-- DSP -->
+     <div class="glass-card rounded-2xl p-6 metric-card transition-all duration-300">
+      <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-pink-500 to-pink-600 flex items-center justify-center mb-4"><i data-lucide="download" class="w-7 h-7 text-white"></i>
+      </div>
+      <h3 class="text-xl font-bold text-gray-800 mb-2">Demand Side Platform (DSP)</h3>
+      <p class="text-gray-600 mb-4">A technology platform that allows advertisers to buy ad inventory across multiple ad exchanges through a single interface.</p>
+      <div class="bg-pink-50 rounded-lg p-3">
+       <p class="text-sm text-pink-700"><strong>Example:</strong> Google DV360, The Trade Desk, Amazon DSP, MediaMath.</p>
+      </div>
+     </div><!-- Ad Exchange -->
+     <div class="glass-card rounded-2xl p-6 metric-card transition-all duration-300">
+      <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-indigo-500 to-indigo-600 flex items-center justify-center mb-4"><i data-lucide="repeat" class="w-7 h-7 text-white"></i>
+      </div>
+      <h3 class="text-xl font-bold text-gray-800 mb-2">Ad Exchange</h3>
+      <p class="text-gray-600 mb-4">A digital marketplace where publishers and advertisers buy and sell ad inventory through real-time auctions (RTB).</p>
+      <div class="bg-indigo-50 rounded-lg p-3">
+       <p class="text-sm text-indigo-700"><strong>Example:</strong> Google AdX, OpenX Exchange, Rubicon Project.</p>
+      </div>
+     </div><!-- Programmatic Advertising -->
+     <div class="glass-card rounded-2xl p-6 metric-card transition-all duration-300 md:col-span-2 lg:col-span-3">
+      <div class="flex flex-col md:flex-row items-start gap-6">
+       <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-violet-500 to-violet-600 flex items-center justify-center flex-shrink-0"><i data-lucide="zap" class="w-7 h-7 text-white"></i>
+       </div>
+       <div>
+        <h3 class="text-xl font-bold text-gray-800 mb-2">Programmatic Advertising</h3>
+        <p class="text-gray-600 mb-4">The automated buying and selling of digital advertising inventory using technology and data. This includes real-time bidding (RTB), private marketplaces (PMP), and programmatic direct deals. It eliminates manual processes, enabling efficient, data-driven ad transactions in milliseconds.</p>
+        <div class="bg-violet-50 rounded-lg p-4">
+         <p class="text-sm text-violet-700"><strong>Key Benefit:</strong> Enables advertisers to reach the right audience at the right time with the right message, while publishers maximize their ad revenue through competitive bidding.</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Publisher Analytics Metrics -->
+  <section id="analytics" class="py-20 px-6 bg-white/50">
+   <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16">
+     <h2 class="text-3xl md:text-4xl font-bold section-title mb-4">Publisher Analytics Metrics</h2>
+     <p class="text-gray-600 text-lg max-w-2xl mx-auto">Essential website analytics metrics every publisher should track and understand</p>
+    </div>
+    <div class="grid md:grid-cols-2 gap-6"><!-- Bounce Rate -->
+     <div class="glass-card rounded-2xl p-6 metric-card transition-all duration-300">
+      <div class="flex items-center gap-4 mb-4">
+       <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-red-400 to-red-500 flex items-center justify-center"><i data-lucide="log-out" class="w-6 h-6 text-white"></i>
+       </div>
+       <h3 class="text-xl font-bold text-gray-800">Bounce Rate</h3>
+      </div>
+      <p class="text-gray-600 mb-4">The percentage of visitors who leave after viewing only one page without any interaction.</p>
+      <div class="bg-gray-50 rounded-lg p-4 mb-4">
+       <p class="text-sm font-semibold text-gray-700 mb-2">Formula:</p><code class="bg-white px-3 py-2 rounded text-purple-600 block">Single Page Sessions / Total Sessions × 100</code>
+      </div>
+      <div class="bg-purple-50 rounded-lg p-4 mb-4">
+       <p class="text-sm font-semibold text-purple-700 mb-1">Example Calculation:</p>
+       <p class="text-sm text-purple-600">4,000 single page sessions / 10,000 total sessions × 100 = <strong>40%</strong></p>
+      </div>
+      <div class="flex justify-between items-center"><span class="text-sm text-gray-500">🎯 Ideal Benchmark: 26-40%</span> <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium">Lower is Better</span>
+      </div>
+     </div><!-- Session Duration -->
+     <div class="glass-card rounded-2xl p-6 metric-card transition-all duration-300">
+      <div class="flex items-center gap-4 mb-4">
+       <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-400 to-blue-500 flex items-center justify-center"><i data-lucide="clock" class="w-6 h-6 text-white"></i>
+       </div>
+       <h3 class="text-xl font-bold text-gray-800">Session Duration</h3>
+      </div>
+      <p class="text-gray-600 mb-4">Average time a visitor spends on your website during a single session.</p>
+      <div class="bg-gray-50 rounded-lg p-4 mb-4">
+       <p class="text-sm font-semibold text-gray-700 mb-2">Formula:</p><code class="bg-white px-3 py-2 rounded text-purple-600 block">Total Time of All Sessions / Number of Sessions</code>
+      </div>
+      <div class="bg-purple-50 rounded-lg p-4 mb-4">
+       <p class="text-sm font-semibold text-purple-700 mb-1">Example Calculation:</p>
+       <p class="text-sm text-purple-600">50,000 minutes / 10,000 sessions = <strong>5 minutes avg</strong></p>
+      </div>
+      <div class="flex justify-between items-center"><span class="text-sm text-gray-500">🎯 Ideal Benchmark: 2-3+ minutes</span> <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium">Higher is Better</span>
+      </div>
+     </div><!-- Pageviews -->
+     <div class="glass-card rounded-2xl p-6 metric-card transition-all duration-300">
+      <div class="flex items-center gap-4 mb-4">
+       <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-400 to-green-500 flex items-center justify-center"><i data-lucide="eye" class="w-6 h-6 text-white"></i>
+       </div>
+       <h3 class="text-xl font-bold text-gray-800">Pageviews</h3>
+      </div>
+      <p class="text-gray-600 mb-4">Total number of pages viewed by all visitors, including repeated views of a single page.</p>
+      <div class="bg-gray-50 rounded-lg p-4 mb-4">
+       <p class="text-sm font-semibold text-gray-700 mb-2">Formula:</p><code class="bg-white px-3 py-2 rounded text-purple-600 block">Sum of All Page Loads Across All Sessions</code>
+      </div>
+      <div class="bg-purple-50 rounded-lg p-4 mb-4">
+       <p class="text-sm font-semibold text-purple-700 mb-1">Why It Matters:</p>
+       <p class="text-sm text-purple-600">More pageviews = more ad impressions = higher revenue potential</p>
+      </div>
+      <div class="flex justify-between items-center"><span class="text-sm text-gray-500">🎯 Track growth monthly</span> <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium">Higher is Better</span>
+      </div>
+     </div><!-- Pages per Session -->
+     <div class="glass-card rounded-2xl p-6 metric-card transition-all duration-300">
+      <div class="flex items-center gap-4 mb-4">
+       <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-yellow-400 to-orange-400 flex items-center justify-center"><i data-lucide="layers" class="w-6 h-6 text-white"></i>
+       </div>
+       <h3 class="text-xl font-bold text-gray-800">Pages per Session</h3>
+      </div>
+      <p class="text-gray-600 mb-4">Average number of pages viewed during a single session by a visitor.</p>
+      <div class="bg-gray-50 rounded-lg p-4 mb-4">
+       <p class="text-sm font-semibold text-gray-700 mb-2">Formula:</p><code class="bg-white px-3 py-2 rounded text-purple-600 block">Total Pageviews / Total Sessions</code>
+      </div>
+      <div class="bg-purple-50 rounded-lg p-4 mb-4">
+       <p class="text-sm font-semibold text-purple-700 mb-1">Example Calculation:</p>
+       <p class="text-sm text-purple-600">30,000 pageviews / 10,000 sessions = <strong>3 pages/session</strong></p>
+      </div>
+      <div class="flex justify-between items-center"><span class="text-sm text-gray-500">🎯 Ideal Benchmark: 2-3+ pages</span> <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium">Higher is Better</span>
+      </div>
+     </div><!-- Unique Visitors -->
+     <div class="glass-card rounded-2xl p-6 metric-card transition-all duration-300">
+      <div class="flex items-center gap-4 mb-4">
+       <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-400 to-purple-500 flex items-center justify-center"><i data-lucide="user" class="w-6 h-6 text-white"></i>
+       </div>
+       <h3 class="text-xl font-bold text-gray-800">Unique Visitors</h3>
+      </div>
+      <p class="text-gray-600 mb-4">Number of distinct individuals who visit your website during a specific time period.</p>
+      <div class="bg-gray-50 rounded-lg p-4 mb-4">
+       <p class="text-sm font-semibold text-gray-700 mb-2">Tracking Method:</p><code class="bg-white px-3 py-2 rounded text-purple-600 block">Counted via cookies/browser fingerprinting</code>
+      </div>
+      <div class="bg-purple-50 rounded-lg p-4 mb-4">
+       <p class="text-sm font-semibold text-purple-700 mb-1">Why It Matters:</p>
+       <p class="text-sm text-purple-600">Indicates your actual audience reach vs. repeat visits</p>
+      </div>
+      <div class="flex justify-between items-center"><span class="text-sm text-gray-500">🎯 Key for advertisers</span> <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">Audience Size</span>
+      </div>
+     </div><!-- Returning Visitors -->
+     <div class="glass-card rounded-2xl p-6 metric-card transition-all duration-300">
+      <div class="flex items-center gap-4 mb-4">
+       <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-400 to-pink-500 flex items-center justify-center"><i data-lucide="users" class="w-6 h-6 text-white"></i>
+       </div>
+       <h3 class="text-xl font-bold text-gray-800">Returning Visitors</h3>
+      </div>
+      <p class="text-gray-600 mb-4">Percentage of visitors who have visited your website before.</p>
+      <div class="bg-gray-50 rounded-lg p-4 mb-4">
+       <p class="text-sm font-semibold text-gray-700 mb-2">Formula:</p><code class="bg-white px-3 py-2 rounded text-purple-600 block">Returning Users / Total Users × 100</code>
+      </div>
+      <div class="bg-purple-50 rounded-lg p-4 mb-4">
+       <p class="text-sm font-semibold text-purple-700 mb-1">Example Calculation:</p>
+       <p class="text-sm text-purple-600">3,000 returning / 10,000 total = <strong>30% returning</strong></p>
+      </div>
+      <div class="flex justify-between items-center"><span class="text-sm text-gray-500">🎯 Ideal: 25-30% returning</span> <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-medium">Loyalty Indicator</span>
+      </div>
+     </div><!-- Traffic Sources -->
+     <div class="glass-card rounded-2xl p-6 metric-card transition-all duration-300">
+      <div class="flex items-center gap-4 mb-4">
+       <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-400 to-indigo-500 flex items-center justify-center"><i data-lucide="git-branch" class="w-6 h-6 text-white"></i>
+       </div>
+       <h3 class="text-xl font-bold text-gray-800">Traffic Sources</h3>
+      </div>
+      <p class="text-gray-600 mb-4">Breakdown of where your visitors come from (channels driving traffic).</p>
+      <div class="bg-gray-50 rounded-lg p-4 mb-4">
+       <p class="text-sm font-semibold text-gray-700 mb-2">Common Sources:</p>
+       <div class="flex flex-wrap gap-2 mt-2"><span class="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs">Organic Search</span> <span class="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">Direct</span> <span class="px-2 py-1 bg-yellow-100 text-yellow-700 rounded text-xs">Referral</span> <span class="px-2 py-1 bg-pink-100 text-pink-700 rounded text-xs">Social</span> <span class="px-2 py-1 bg-purple-100 text-purple-700 rounded text-xs">Paid</span>
+       </div>
+      </div>
+      <div class="bg-purple-50 rounded-lg p-4 mb-4">
+       <p class="text-sm font-semibold text-purple-700 mb-1">Why It Matters:</p>
+       <p class="text-sm text-purple-600">Helps optimize marketing spend and content strategy</p>
+      </div>
+     </div><!-- Engagement Rate -->
+     <div class="glass-card rounded-2xl p-6 metric-card transition-all duration-300">
+      <div class="flex items-center gap-4 mb-4">
+       <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-teal-400 to-teal-500 flex items-center justify-center"><i data-lucide="activity" class="w-6 h-6 text-white"></i>
+       </div>
+       <h3 class="text-xl font-bold text-gray-800">Engagement Rate</h3>
+      </div>
+      <p class="text-gray-600 mb-4">Percentage of engaged sessions (lasted 10+ seconds, had conversion, or 2+ pageviews).</p>
+      <div class="bg-gray-50 rounded-lg p-4 mb-4">
+       <p class="text-sm font-semibold text-gray-700 mb-2">Formula (GA4):</p><code class="bg-white px-3 py-2 rounded text-purple-600 block">Engaged Sessions / Total Sessions × 100</code>
+      </div>
+      <div class="bg-purple-50 rounded-lg p-4 mb-4">
+       <p class="text-sm font-semibold text-purple-700 mb-1">Example Calculation:</p>
+       <p class="text-sm text-purple-600">7,500 engaged / 10,000 total = <strong>75% engagement</strong></p>
+      </div>
+      <div class="flex justify-between items-center"><span class="text-sm text-gray-500">🎯 Ideal Benchmark: 60%+</span> <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium">Higher is Better</span>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- AdTech Revenue Metrics -->
+  <section id="metrics" class="py-20 px-6">
+   <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16">
+     <h2 class="text-3xl md:text-4xl font-bold section-title mb-4">AdTech Revenue Metrics</h2>
+     <p class="text-gray-600 text-lg max-w-2xl mx-auto">Key monetization metrics that determine your advertising revenue</p>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"><!-- CPM -->
+     <div class="glass-card rounded-2xl p-6 metric-card transition-all duration-300 overflow-hidden relative">
+      <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-green-400/20 to-green-500/20 rounded-bl-full"></div>
+      <div class="relative">
+       <div class="flex items-center gap-4 mb-4">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center"><span class="text-white font-bold text-lg">$</span>
+        </div>
+        <h3 class="text-xl font-bold text-gray-800">CPM</h3>
+       </div>
+       <p class="text-sm text-gray-500 mb-3">Cost Per Mille (Thousand Impressions)</p>
+       <p class="text-gray-600 mb-4">The cost an advertiser pays for 1,000 ad impressions on a publisher's website.</p>
+       <div class="bg-gray-50 rounded-lg p-3 mb-4">
+        <p class="text-xs font-semibold text-gray-600 mb-1">Formula:</p><code class="bg-white px-2 py-1 rounded text-purple-600 text-sm">(Total Cost / Impressions) × 1000</code>
+       </div>
+       <div class="bg-green-50 rounded-lg p-3 mb-3">
+        <p class="text-xs font-semibold text-green-700">Example:</p>
+        <p class="text-sm text-green-600">$50 spent / 25,000 impressions × 1000 = <strong>$2 CPM</strong></p>
+       </div>
+       <div class="text-sm text-gray-500">
+        🎯 Industry Range: $0.50 - $10+
+       </div>
+      </div>
+     </div><!-- eCPM -->
+     <div class="glass-card rounded-2xl p-6 metric-card transition-all duration-300 overflow-hidden relative">
+      <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-blue-400/20 to-blue-500/20 rounded-bl-full"></div>
+      <div class="relative">
+       <div class="flex items-center gap-4 mb-4">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center"><span class="text-white font-bold text-lg">e$</span>
+        </div>
+        <h3 class="text-xl font-bold text-gray-800">eCPM</h3>
+       </div>
+       <p class="text-sm text-gray-500 mb-3">Effective CPM</p>
+       <p class="text-gray-600 mb-4">The effective revenue a publisher earns per 1,000 impressions from all pricing models combined.</p>
+       <div class="bg-gray-50 rounded-lg p-3 mb-4">
+        <p class="text-xs font-semibold text-gray-600 mb-1">Formula:</p><code class="bg-white px-2 py-1 rounded text-purple-600 text-sm">(Total Earnings / Impressions) × 1000</code>
+       </div>
+       <div class="bg-blue-50 rounded-lg p-3 mb-3">
+        <p class="text-xs font-semibold text-blue-700">Example:</p>
+        <p class="text-sm text-blue-600">$200 earned / 100,000 impressions × 1000 = <strong>$2 eCPM</strong></p>
+       </div>
+       <div class="text-sm text-gray-500">
+        🎯 Publisher's true revenue metric
+       </div>
+      </div>
+     </div><!-- RPM -->
+     <div class="glass-card rounded-2xl p-6 metric-card transition-all duration-300 overflow-hidden relative">
+      <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-purple-400/20 to-purple-500/20 rounded-bl-full"></div>
+      <div class="relative">
+       <div class="flex items-center gap-4 mb-4">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center"><i data-lucide="trending-up" class="w-6 h-6 text-white"></i>
+        </div>
+        <h3 class="text-xl font-bold text-gray-800">RPM</h3>
+       </div>
+       <p class="text-sm text-gray-500 mb-3">Revenue Per Mille (Pageviews)</p>
+       <p class="text-gray-600 mb-4">Revenue earned per 1,000 pageviews, showing overall page monetization efficiency.</p>
+       <div class="bg-gray-50 rounded-lg p-3 mb-4">
+        <p class="text-xs font-semibold text-gray-600 mb-1">Formula:</p><code class="bg-white px-2 py-1 rounded text-purple-600 text-sm">(Total Earnings / Pageviews) × 1000</code>
+       </div>
+       <div class="bg-purple-50 rounded-lg p-3 mb-3">
+        <p class="text-xs font-semibold text-purple-700">Example:</p>
+        <p class="text-sm text-purple-600">$500 / 50,000 pageviews × 1000 = <strong>$10 RPM</strong></p>
+       </div>
+       <div class="text-sm text-gray-500">
+        🎯 Industry Range: $5 - $50+
+       </div>
+      </div>
+     </div><!-- Fill Rate -->
+     <div class="glass-card rounded-2xl p-6 metric-card transition-all duration-300 overflow-hidden relative">
+      <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-yellow-400/20 to-orange-400/20 rounded-bl-full"></div>
+      <div class="relative">
+       <div class="flex items-center gap-4 mb-4">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-yellow-500 to-orange-500 flex items-center justify-center"><i data-lucide="pie-chart" class="w-6 h-6 text-white"></i>
+        </div>
+        <h3 class="text-xl font-bold text-gray-800">Fill Rate</h3>
+       </div>
+       <p class="text-sm text-gray-500 mb-3">Ad Request Fill Percentage</p>
+       <p class="text-gray-600 mb-4">Percentage of ad requests that are successfully filled with an ad from demand partners.</p>
+       <div class="bg-gray-50 rounded-lg p-3 mb-4">
+        <p class="text-xs font-semibold text-gray-600 mb-1">Formula:</p><code class="bg-white px-2 py-1 rounded text-purple-600 text-sm">(Filled Impressions / Ad Requests) × 100</code>
+       </div>
+       <div class="bg-yellow-50 rounded-lg p-3 mb-3">
+        <p class="text-xs font-semibold text-yellow-700">Example:</p>
+        <p class="text-sm text-yellow-700">85,000 filled / 100,000 requests × 100 = <strong>85% fill rate</strong></p>
+       </div>
+       <div class="text-sm text-gray-500">
+        🎯 Ideal Benchmark: 90%+
+       </div>
+      </div>
+     </div><!-- CTR -->
+     <div class="glass-card rounded-2xl p-6 metric-card transition-all duration-300 overflow-hidden relative">
+      <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-pink-400/20 to-pink-500/20 rounded-bl-full"></div>
+      <div class="relative">
+       <div class="flex items-center gap-4 mb-4">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-500 to-pink-600 flex items-center justify-center"><i data-lucide="mouse-pointer-click" class="w-6 h-6 text-white"></i>
+        </div>
+        <h3 class="text-xl font-bold text-gray-800">CTR</h3>
+       </div>
+       <p class="text-sm text-gray-500 mb-3">Click-Through Rate</p>
+       <p class="text-gray-600 mb-4">Percentage of ad impressions that result in a user clicking on the advertisement.</p>
+       <div class="bg-gray-50 rounded-lg p-3 mb-4">
+        <p class="text-xs font-semibold text-gray-600 mb-1">Formula:</p><code class="bg-white px-2 py-1 rounded text-purple-600 text-sm">(Clicks / Impressions) × 100</code>
+       </div>
+       <div class="bg-pink-50 rounded-lg p-3 mb-3">
+        <p class="text-xs font-semibold text-pink-700">Example:</p>
+        <p class="text-sm text-pink-600">500 clicks / 100,000 impressions × 100 = <strong>0.5% CTR</strong></p>
+       </div>
+       <div class="text-sm text-gray-500">
+        🎯 Industry Average: 0.1% - 1%
+       </div>
+      </div>
+     </div><!-- Viewability -->
+     <div class="glass-card rounded-2xl p-6 metric-card transition-all duration-300 overflow-hidden relative">
+      <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-teal-400/20 to-teal-500/20 rounded-bl-full"></div>
+      <div class="relative">
+       <div class="flex items-center gap-4 mb-4">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-teal-500 to-teal-600 flex items-center justify-center"><i data-lucide="eye" class="w-6 h-6 text-white"></i>
+        </div>
+        <h3 class="text-xl font-bold text-gray-800">Viewability</h3>
+       </div>
+       <p class="text-sm text-gray-500 mb-3">Viewable Impression Rate</p>
+       <p class="text-gray-600 mb-4">Percentage of ads that were actually viewable by users (IAB standard: 50% pixels visible for 1+ second).</p>
+       <div class="bg-gray-50 rounded-lg p-3 mb-4">
+        <p class="text-xs font-semibold text-gray-600 mb-1">Formula:</p><code class="bg-white px-2 py-1 rounded text-purple-600 text-sm">(Viewable Impressions / Measured) × 100</code>
+       </div>
+       <div class="bg-teal-50 rounded-lg p-3 mb-3">
+        <p class="text-xs font-semibold text-teal-700">Example:</p>
+        <p class="text-sm text-teal-600">70,000 viewable / 100,000 measured × 100 = <strong>70% viewability</strong></p>
+       </div>
+       <div class="text-sm text-gray-500">
+        🎯 Premium: 70%+ viewability
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Programmatic Advertising Section -->
+  <section id="programmatic" class="py-20 px-6 bg-white/50">
+   <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16">
+     <h2 class="text-3xl md:text-4xl font-bold section-title mb-4">Programmatic Advertising</h2>
+     <p class="text-gray-600 text-lg max-w-2xl mx-auto">Understanding automated ad buying and selling methods</p>
+    </div><!-- RTB Animation -->
+    <div class="glass-card rounded-2xl p-8 mb-12">
+     <h3 class="text-xl font-bold text-purple-800 mb-6 text-center">Real-Time Bidding in Action</h3>
+     <div class="flex flex-col lg:flex-row items-center justify-center gap-8">
+      <div class="text-center">
+       <div class="w-20 h-20 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center mx-auto mb-3 bid-animation"><i data-lucide="user" class="w-10 h-10 text-white"></i>
+       </div>
+       <p class="font-medium text-gray-700">User Visits Page</p>
+       <p class="text-sm text-gray-500">0ms</p>
+      </div><i data-lucide="arrow-right" class="w-8 h-8 text-purple-400 hidden lg:block flow-arrow"></i>
+      <div class="text-center">
+       <div class="w-20 h-20 rounded-full bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center mx-auto mb-3 bid-animation" style="animation-delay: 0.2s;"><i data-lucide="send" class="w-10 h-10 text-white"></i>
+       </div>
+       <p class="font-medium text-gray-700">Bid Request Sent</p>
+       <p class="text-sm text-gray-500">10ms</p>
+      </div><i data-lucide="arrow-right" class="w-8 h-8 text-purple-400 hidden lg:block flow-arrow"></i>
+      <div class="text-center">
+       <div class="w-20 h-20 rounded-full bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center mx-auto mb-3 bid-animation" style="animation-delay: 0.4s;"><i data-lucide="users" class="w-10 h-10 text-white"></i>
+       </div>
+       <p class="font-medium text-gray-700">Bidders Compete</p>
+       <p class="text-sm text-gray-500">50ms</p>
+      </div><i data-lucide="arrow-right" class="w-8 h-8 text-purple-400 hidden lg:block flow-arrow"></i>
+      <div class="text-center">
+       <div class="w-20 h-20 rounded-full bg-gradient-to-br from-yellow-500 to-orange-500 flex items-center justify-center mx-auto mb-3 bid-animation" style="animation-delay: 0.6s;"><i data-lucide="trophy" class="w-10 h-10 text-white"></i>
+       </div>
+       <p class="font-medium text-gray-700">Winner Selected</p>
+       <p class="text-sm text-gray-500">80ms</p>
+      </div><i data-lucide="arrow-right" class="w-8 h-8 text-purple-400 hidden lg:block flow-arrow"></i>
+      <div class="text-center">
+       <div class="w-20 h-20 rounded-full bg-gradient-to-br from-pink-500 to-pink-600 flex items-center justify-center mx-auto mb-3 bid-animation" style="animation-delay: 0.8s;"><i data-lucide="monitor" class="w-10 h-10 text-white"></i>
+       </div>
+       <p class="font-medium text-gray-700">Ad Displayed</p>
+       <p class="text-sm text-gray-500">100ms</p>
+      </div>
+     </div>
+     <p class="text-center text-gray-500 mt-6 text-sm">⚡ The entire process happens in under 100 milliseconds!</p>
+    </div><!-- Deal Types -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"><!-- Open Auction -->
+     <div class="glass-card rounded-2xl p-6 metric-card transition-all duration-300">
+      <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center mb-4"><i data-lucide="globe" class="w-6 h-6 text-white"></i>
+      </div>
+      <h3 class="text-lg font-bold text-gray-800 mb-2">Open Auction (RTB)</h3>
+      <p class="text-gray-600 mb-4">Real-time bidding where any advertiser can participate. Highest bidder wins each impression.</p>
+      <div class="space-y-2 text-sm">
+       <div class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> <span class="text-gray-600">Maximum competition</span>
+       </div>
+       <div class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> <span class="text-gray-600">Market-driven pricing</span>
+       </div>
+       <div class="flex items-center gap-2"><i data-lucide="minus" class="w-4 h-4 text-yellow-500"></i> <span class="text-gray-600">Less brand control</span>
+       </div>
+      </div>
+     </div><!-- Private Marketplace -->
+     <div class="glass-card rounded-2xl p-6 metric-card transition-all duration-300">
+      <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center mb-4"><i data-lucide="lock" class="w-6 h-6 text-white"></i>
+      </div>
+      <h3 class="text-lg font-bold text-gray-800 mb-2">Private Marketplace (PMP)</h3>
+      <p class="text-gray-600 mb-4">Invitation-only auction where select advertisers bid on premium inventory.</p>
+      <div class="space-y-2 text-sm">
+       <div class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> <span class="text-gray-600">Higher CPMs for publishers</span>
+       </div>
+       <div class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> <span class="text-gray-600">Brand-safe environment</span>
+       </div>
+       <div class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> <span class="text-gray-600">Premium advertiser access</span>
+       </div>
+      </div>
+     </div><!-- Preferred Deals -->
+     <div class="glass-card rounded-2xl p-6 metric-card transition-all duration-300">
+      <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center mb-4"><i data-lucide="star" class="w-6 h-6 text-white"></i>
+      </div>
+      <h3 class="text-lg font-bold text-gray-800 mb-2">Preferred Deals</h3>
+      <p class="text-gray-600 mb-4">Fixed-price deals giving advertisers first look at inventory before open auction.</p>
+      <div class="space-y-2 text-sm">
+       <div class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> <span class="text-gray-600">Predictable pricing</span>
+       </div>
+       <div class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> <span class="text-gray-600">Priority access</span>
+       </div>
+       <div class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> <span class="text-gray-600">No volume commitment</span>
+       </div>
+      </div>
+     </div><!-- Programmatic Guaranteed -->
+     <div class="glass-card rounded-2xl p-6 metric-card transition-all duration-300 md:col-span-2 lg:col-span-1">
+      <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-yellow-500 to-orange-500 flex items-center justify-center mb-4"><i data-lucide="shield-check" class="w-6 h-6 text-white"></i>
+      </div>
+      <h3 class="text-lg font-bold text-gray-800 mb-2">Programmatic Guaranteed</h3>
+      <p class="text-gray-600 mb-4">Direct deal with fixed price and guaranteed impressions, executed programmatically.</p>
+      <div class="space-y-2 text-sm">
+       <div class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> <span class="text-gray-600">Guaranteed revenue</span>
+       </div>
+       <div class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> <span class="text-gray-600">Automation efficiency</span>
+       </div>
+       <div class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> <span class="text-gray-600">Direct relationship</span>
+       </div>
+      </div>
+     </div><!-- Direct Deals -->
+     <div class="glass-card rounded-2xl p-6 metric-card transition-all duration-300 lg:col-span-2">
+      <div class="flex flex-col md:flex-row gap-6">
+       <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-500 to-pink-600 flex items-center justify-center flex-shrink-0"><i data-lucide="handshake" class="w-6 h-6 text-white"></i>
+       </div>
+       <div>
+        <h3 class="text-lg font-bold text-gray-800 mb-2">Direct Deals (Non-Programmatic)</h3>
+        <p class="text-gray-600 mb-4">Traditional direct sales between publisher and advertiser with negotiated terms, often for sponsorships and premium placements.</p>
+        <div class="flex flex-wrap gap-4 text-sm">
+         <div class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> <span class="text-gray-600">Highest CPMs</span>
+         </div>
+         <div class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> <span class="text-gray-600">Custom integrations</span>
+         </div>
+         <div class="flex items-center gap-2"><i data-lucide="minus" class="w-4 h-4 text-yellow-500"></i> <span class="text-gray-600">Manual process</span>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Header Bidding Section -->
+  <section id="header-bidding" class="py-20 px-6">
+   <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16">
+     <h2 class="text-3xl md:text-4xl font-bold section-title mb-4">Header Bidding Explained</h2>
+     <p class="text-gray-600 text-lg max-w-2xl mx-auto">How header bidding revolutionized publisher monetization</p>
+    </div><!-- Comparison -->
+    <div class="grid lg:grid-cols-2 gap-8 mb-12"><!-- Traditional Waterfall -->
+     <div class="glass-card rounded-2xl p-6 border-2 border-red-200">
+      <div class="flex items-center gap-3 mb-6">
+       <div class="w-10 h-10 rounded-lg bg-red-100 flex items-center justify-center"><i data-lucide="git-branch" class="w-5 h-5 text-red-500"></i>
+       </div>
+       <h3 class="text-xl font-bold text-gray-800">Traditional Waterfall</h3><span class="px-2 py-1 bg-red-100 text-red-600 text-xs rounded-full">Legacy</span>
+      </div>
+      <div class="space-y-3 mb-6">
+       <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg"><span class="w-6 h-6 rounded-full bg-red-500 text-white text-xs flex items-center justify-center">1</span> <span class="text-gray-600">Ad request sent to Partner A (highest priority)</span>
+       </div>
+       <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg"><span class="w-6 h-6 rounded-full bg-red-400 text-white text-xs flex items-center justify-center">2</span> <span class="text-gray-600">If no fill → Request sent to Partner B</span>
+       </div>
+       <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg"><span class="w-6 h-6 rounded-full bg-red-300 text-white text-xs flex items-center justify-center">3</span> <span class="text-gray-600">If no fill → Request sent to Partner C</span>
+       </div>
+       <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg"><span class="w-6 h-6 rounded-full bg-red-200 text-white text-xs flex items-center justify-center">4</span> <span class="text-gray-600">Sequential process continues...</span>
+       </div>
+      </div>
+      <div class="space-y-2 text-sm">
+       <div class="flex items-center gap-2 text-red-600"><i data-lucide="x" class="w-4 h-4"></i> <span>Sequential, not simultaneous</span>
+       </div>
+       <div class="flex items-center gap-2 text-red-600"><i data-lucide="x" class="w-4 h-4"></i> <span>Lower CPMs accepted early</span>
+       </div>
+       <div class="flex items-center gap-2 text-red-600"><i data-lucide="x" class="w-4 h-4"></i> <span>Latency issues</span>
+       </div>
+      </div>
+     </div><!-- Header Bidding -->
+     <div class="glass-card rounded-2xl p-6 border-2 border-green-200">
+      <div class="flex items-center gap-3 mb-6">
+       <div class="w-10 h-10 rounded-lg bg-green-100 flex items-center justify-center"><i data-lucide="layers" class="w-5 h-5 text-green-500"></i>
+       </div>
+       <h3 class="text-xl font-bold text-gray-800">Header Bidding</h3><span class="px-2 py-1 bg-green-100 text-green-600 text-xs rounded-full">Modern</span>
+      </div>
+      <div class="space-y-3 mb-6">
+       <div class="flex items-center gap-3 p-3 bg-green-50 rounded-lg"><span class="w-6 h-6 rounded-full bg-green-500 text-white text-xs flex items-center justify-center">1</span> <span class="text-gray-600">Header wrapper sends bid requests to ALL partners simultaneously</span>
+       </div>
+       <div class="flex items-center gap-3 p-3 bg-green-50 rounded-lg"><span class="w-6 h-6 rounded-full bg-green-500 text-white text-xs flex items-center justify-center">2</span> <span class="text-gray-600">All SSPs bid at the same time</span>
+       </div>
+       <div class="flex items-center gap-3 p-3 bg-green-50 rounded-lg"><span class="w-6 h-6 rounded-full bg-green-500 text-white text-xs flex items-center justify-center">3</span> <span class="text-gray-600">Highest bid wins (true competition)</span>
+       </div>
+       <div class="flex items-center gap-3 p-3 bg-green-50 rounded-lg"><span class="w-6 h-6 rounded-full bg-green-500 text-white text-xs flex items-center justify-center">4</span> <span class="text-gray-600">Winner sent to Ad Server</span>
+       </div>
+      </div>
+      <div class="space-y-2 text-sm">
+       <div class="flex items-center gap-2 text-green-600"><i data-lucide="check" class="w-4 h-4"></i> <span>True competition = Higher CPMs</span>
+       </div>
+       <div class="flex items-center gap-2 text-green-600"><i data-lucide="check" class="w-4 h-4"></i> <span>Simultaneous bidding</span>
+       </div>
+       <div class="flex items-center gap-2 text-green-600"><i data-lucide="check" class="w-4 h-4"></i> <span>Revenue increase 20-50%+</span>
+       </div>
+      </div>
+     </div>
+    </div><!-- Header Bidding Flow -->
+    <div class="glass-card rounded-2xl p-8 mb-12">
+     <h3 class="text-xl font-bold text-purple-800 mb-6 text-center">Header Bidding Process Flow</h3>
+     <div class="overflow-x-auto">
+      <div class="ecosystem-flow min-w-max">
+       <div class="flow-item">
+        👤 User Visit
+       </div><i data-lucide="arrow-right" class="w-6 h-6 text-purple-500 flow-arrow"></i>
+       <div class="flow-item bg-gradient-to-br from-green-500 to-green-600">
+        📜 Prebid.js Wrapper
+       </div><i data-lucide="arrow-right" class="w-6 h-6 text-purple-500 flow-arrow"></i>
+       <div class="flow-item bg-gradient-to-br from-blue-500 to-blue-600">
+        🔄 Multiple SSP Bids
+       </div><i data-lucide="arrow-right" class="w-6 h-6 text-purple-500 flow-arrow"></i>
+       <div class="flow-item bg-gradient-to-br from-yellow-500 to-orange-500">
+        🏆 Highest Bid Wins
+       </div><i data-lucide="arrow-right" class="w-6 h-6 text-purple-500 flow-arrow"></i>
+       <div class="flow-item bg-gradient-to-br from-purple-500 to-purple-600">
+        📊 Google Ad Manager
+       </div><i data-lucide="arrow-right" class="w-6 h-6 text-purple-500 flow-arrow"></i>
+       <div class="flow-item bg-gradient-to-br from-pink-500 to-pink-600">
+        ✅ Ad Served
+       </div>
+      </div>
+     </div>
+    </div><!-- Prebid.js Info -->
+    <div class="glass-card rounded-2xl p-6 bg-gradient-to-br from-purple-50 to-indigo-50">
+     <div class="flex flex-col md:flex-row items-center gap-6">
+      <div class="w-20 h-20 rounded-2xl bg-white shadow-lg flex items-center justify-center flex-shrink-0"><span class="text-3xl font-bold text-purple-600">Pb</span>
+      </div>
+      <div>
+       <h3 class="text-xl font-bold text-gray-800 mb-2">Prebid.js - The Leading Header Bidding Solution</h3>
+       <p class="text-gray-600 mb-4">Prebid.js is the most popular open-source header bidding library, supporting 200+ demand partners. It's maintained by Prebid.org, a community-driven organization.</p>
+       <div class="flex flex-wrap gap-3"><a href="https://prebid.org" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 bg-purple-600 text-white rounded-lg text-sm font-medium hover:bg-purple-700 transition-colors"> <i data-lucide="external-link" class="w-4 h-4"></i> Visit Prebid.org </a> <a href="https://docs.prebid.org" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 bg-white text-purple-600 border border-purple-200 rounded-lg text-sm font-medium hover:bg-purple-50 transition-colors"> <i data-lucide="book-open" class="w-4 h-4"></i> Documentation </a>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- AI in AdTech Section -->
+  <section id="ai" class="py-20 px-6 bg-white/50">
+   <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16">
+     <h2 class="text-3xl md:text-4xl font-bold section-title mb-4">AI in AdTech</h2>
+     <p class="text-gray-600 text-lg max-w-2xl mx-auto">How artificial intelligence is transforming publisher monetization</p>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"><!-- Ad Fraud Detection -->
+     <div class="glass-card rounded-2xl p-6 metric-card transition-all duration-300">
+      <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-red-500 to-red-600 flex items-center justify-center mb-4"><i data-lucide="shield" class="w-7 h-7 text-white"></i>
+      </div>
+      <h3 class="text-lg font-bold text-gray-800 mb-2">Ad Fraud Detection</h3>
+      <p class="text-gray-600 mb-4">AI algorithms analyze traffic patterns in real-time to identify and block invalid traffic, bot clicks, and fraudulent impressions.</p>
+      <div class="bg-red-50 rounded-lg p-3">
+       <p class="text-sm text-red-700"><strong>Impact:</strong> Saves billions in ad spend, protects publisher reputation</p>
+      </div>
+     </div><!-- Bid Optimization -->
+     <div class="glass-card rounded-2xl p-6 metric-card transition-all duration-300">
+      <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center mb-4"><i data-lucide="trending-up" class="w-7 h-7 text-white"></i>
+      </div>
+      <h3 class="text-lg font-bold text-gray-800 mb-2">Bid Optimization</h3>
+      <p class="text-gray-600 mb-4">Machine learning models predict optimal bid prices based on historical data, user signals, and market conditions.</p>
+      <div class="bg-green-50 rounded-lg p-3">
+       <p class="text-sm text-green-700"><strong>Impact:</strong> 15-30% revenue improvement for publishers</p>
+      </div>
+     </div><!-- Audience Targeting -->
+     <div class="glass-card rounded-2xl p-6 metric-card transition-all duration-300">
+      <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center mb-4"><i data-lucide="target" class="w-7 h-7 text-white"></i>
+      </div>
+      <h3 class="text-lg font-bold text-gray-800 mb-2">Audience Targeting</h3>
+      <p class="text-gray-600 mb-4">AI creates detailed audience segments and lookalike models to help advertisers reach the most relevant users.</p>
+      <div class="bg-blue-50 rounded-lg p-3">
+       <p class="text-sm text-blue-700"><strong>Impact:</strong> Higher CTR, better advertiser ROI</p>
+      </div>
+     </div><!-- Ad Placement Optimization -->
+     <div class="glass-card rounded-2xl p-6 metric-card transition-all duration-300">
+      <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center mb-4"><i data-lucide="layout" class="w-7 h-7 text-white"></i>
+      </div>
+      <h3 class="text-lg font-bold text-gray-800 mb-2">Ad Placement Optimization</h3>
+      <p class="text-gray-600 mb-4">AI determines the best ad positions, sizes, and formats based on user behavior and viewability data.</p>
+      <div class="bg-purple-50 rounded-lg p-3">
+       <p class="text-sm text-purple-700"><strong>Impact:</strong> Improved viewability and user experience</p>
+      </div>
+     </div><!-- Dynamic Floor Pricing -->
+     <div class="glass-card rounded-2xl p-6 metric-card transition-all duration-300">
+      <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-yellow-500 to-orange-500 flex items-center justify-center mb-4"><i data-lucide="dollar-sign" class="w-7 h-7 text-white"></i>
+      </div>
+      <h3 class="text-lg font-bold text-gray-800 mb-2">Dynamic Floor Pricing</h3>
+      <p class="text-gray-600 mb-4">AI adjusts minimum bid prices in real-time based on demand, user value, time of day, and market conditions.</p>
+      <div class="bg-yellow-50 rounded-lg p-3">
+       <p class="text-sm text-yellow-700"><strong>Impact:</strong> 10-25% revenue increase with optimal floors</p>
+      </div>
+     </div><!-- Creative Optimization -->
+     <div class="glass-card rounded-2xl p-6 metric-card transition-all duration-300">
+      <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-pink-500 to-pink-600 flex items-center justify-center mb-4"><i data-lucide="palette" class="w-7 h-7 text-white"></i>
+      </div>
+      <h3 class="text-lg font-bold text-gray-800 mb-2">Creative Optimization</h3>
+      <p class="text-gray-600 mb-4">AI tests and optimizes ad creatives, determining which visuals, copy, and CTAs perform best for each audience.</p>
+      <div class="bg-pink-50 rounded-lg p-3">
+       <p class="text-sm text-pink-700"><strong>Impact:</strong> Higher engagement and conversion rates</p>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Quiz Section -->
+  <section id="quiz" class="py-20 px-6">
+   <div class="max-w-3xl mx-auto">
+    <div class="text-center mb-12">
+     <h2 id="quizTitle" class="text-3xl md:text-4xl font-bold section-title mb-4">Test Your AdTech Knowledge</h2>
+     <p class="text-gray-600 text-lg">Answer these questions to test your understanding of AdTech concepts</p>
+    </div>
+    <div id="quizContainer" class="glass-card rounded-2xl p-8"><!-- Quiz Start Screen -->
+     <div id="quizStart" class="text-center py-12">
+      <div class="w-24 h-24 rounded-full bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center mx-auto mb-6"><i data-lucide="brain" class="w-12 h-12 text-white"></i>
+      </div>
+      <h3 class="text-2xl font-bold text-gray-800 mb-4">Ready to Test Your Knowledge?</h3>
+      <p class="text-gray-600 mb-8">This quiz contains 10 questions about AdTech, programmatic advertising, and publisher monetization.</p><button onclick="startQuiz()" class="btn-primary px-8 py-4 rounded-xl text-white font-semibold text-lg"> Start Quiz </button>
+     </div><!-- Quiz Questions -->
+     <div id="quizQuestions" class="hidden"><!-- Progress Bar -->
+      <div class="mb-8">
+       <div class="flex justify-between text-sm text-gray-600 mb-2"><span>Question <span id="currentQ">1</span> of <span id="totalQ">10</span></span> <span id="scoreDisplay">Score: 0</span>
+       </div>
+       <div class="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+        <div id="progressBar" class="progress-bar h-full rounded-full" style="width: 10%"></div>
+       </div>
+      </div><!-- Question -->
+      <div id="questionArea">
+       <h3 id="questionText" class="text-xl font-bold text-gray-800 mb-6"></h3>
+       <div id="optionsArea" class="space-y-3"></div>
+      </div><!-- Navigation -->
+      <div class="mt-8 flex justify-between"><button id="prevBtn" onclick="prevQuestion()" class="px-6 py-3 rounded-lg border-2 border-gray-300 text-gray-600 font-medium hover:bg-gray-50 transition-colors hidden"> <i data-lucide="arrow-left" class="w-4 h-4 inline mr-2"></i>Previous </button> <button id="nextBtn" onclick="nextQuestion()" class="btn-primary px-6 py-3 rounded-lg text-white font-medium ml-auto"> Next<i data-lucide="arrow-right" class="w-4 h-4 inline ml-2"></i> </button>
+      </div>
+     </div><!-- Quiz Results -->
+     <div id="quizResults" class="hidden text-center py-12">
+      <div id="resultIcon" class="w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6"></div>
+      <h3 id="resultTitle" class="text-2xl font-bold text-gray-800 mb-2"></h3>
+      <p id="resultText" class="text-gray-600 mb-6"></p>
+      <div id="finalScore" class="text-4xl font-bold text-purple-600 mb-8"></div><button onclick="restartQuiz()" class="btn-primary px-8 py-4 rounded-xl text-white font-semibold text-lg"> Try Again </button>
+     </div>
+    </div>
+   </div>
+  </section><!-- Footer -->
+  <footer class="bg-gradient-to-br from-purple-900 to-indigo-900 text-white py-16 px-6">
+   <div class="max-w-7xl mx-auto">
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12"><!-- Brand -->
+     <div>
+      <div class="flex items-center gap-3 mb-4">
+       <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center"><i data-lucide="monitor" class="w-6 h-6 text-white"></i>
+       </div><span class="font-bold text-xl">AdTech Learning Hub</span>
+      </div>
+      <p class="text-white/70 text-sm">Your comprehensive resource for understanding digital advertising and publisher monetization.</p>
+     </div><!-- Quick Links -->
+     <div>
+      <h4 class="font-bold text-lg mb-4">Quick Links</h4>
+      <ul class="space-y-2 text-white/70">
+       <li><a href="#ecosystem" class="hover:text-white transition-colors">AdTech Ecosystem</a></li>
+       <li><a href="#analytics" class="hover:text-white transition-colors">Analytics Metrics</a></li>
+       <li><a href="#metrics" class="hover:text-white transition-colors">Revenue Metrics</a></li>
+       <li><a href="#programmatic" class="hover:text-white transition-colors">Programmatic</a></li>
+       <li><a href="#header-bidding" class="hover:text-white transition-colors">Header Bidding</a></li>
+       <li><a href="#quiz" class="hover:text-white transition-colors">Take Quiz</a></li>
+      </ul>
+     </div><!-- Resources -->
+     <div>
+      <h4 class="font-bold text-lg mb-4">Official Resources</h4>
+      <ul class="space-y-2 text-white/70">
+       <li><a href="https://support.google.com/admanager" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors flex items-center gap-2"> <i data-lucide="external-link" class="w-4 h-4"></i> Google Ad Manager Docs </a></li>
+       <li><a href="https://docs.prebid.org" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors flex items-center gap-2"> <i data-lucide="external-link" class="w-4 h-4"></i> Prebid Documentation </a></li>
+       <li><a href="https://www.iab.com" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors flex items-center gap-2"> <i data-lucide="external-link" class="w-4 h-4"></i> IAB (Interactive Advertising Bureau) </a></li>
+       <li><a href="https://iabtechlab.com" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors flex items-center gap-2"> <i data-lucide="external-link" class="w-4 h-4"></i> IAB Tech Lab </a></li>
+      </ul>
+     </div><!-- Standards -->
+     <div>
+      <h4 class="font-bold text-lg mb-4">Industry Standards</h4>
+      <ul class="space-y-2 text-white/70">
+       <li><a href="https://iabtechlab.com/standards/open-measurement-sdk/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors flex items-center gap-2"> <i data-lucide="external-link" class="w-4 h-4"></i> Open Measurement SDK </a></li>
+       <li><a href="https://iabtechlab.com/ads-txt/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors flex items-center gap-2"> <i data-lucide="external-link" class="w-4 h-4"></i> Ads.txt Specification </a></li>
+       <li><a href="https://iabtechlab.com/sellers-json/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors flex items-center gap-2"> <i data-lucide="external-link" class="w-4 h-4"></i> Sellers.json </a></li>
+      </ul>
+     </div>
+    </div><!-- Copyright -->
+    <div class="border-t border-white/20 pt-8 text-center text-white/60 text-sm">
+     <p>© 2024 AdTech Learning Hub. Educational resource based on IAB standards and industry best practices.</p>
+     <p class="mt-2">Built for learning purposes. Not affiliated with any specific AdTech company.</p>
+    </div>
+   </div>
+  </footer>
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      main_title: "AdTech & Publisher Monetization Guide",
+      subtitle: "Master the digital advertising ecosystem. Learn programmatic advertising, header bidding, and publisher monetization metrics based on IAB standards.",
+      quiz_title: "Test Your AdTech Knowledge",
+      background_color: "#C9BEFF",
+      surface_color: "#ffffff",
+      text_color: "#1f2937",
+      primary_action_color: "#8B5CF6",
+      secondary_action_color: "#7C3AED"
+    };
+
+    // Initialize Element SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+          const mainTitle = document.getElementById('mainTitle');
+          const subtitle = document.getElementById('subtitle');
+          const quizTitle = document.getElementById('quizTitle');
+          
+          if (mainTitle) mainTitle.textContent = config.main_title || defaultConfig.main_title;
+          if (subtitle) subtitle.textContent = config.subtitle || defaultConfig.subtitle;
+          if (quizTitle) quizTitle.textContent = config.quiz_title || defaultConfig.quiz_title;
+          
+          // Apply colors
+          const bgColor = config.background_color || defaultConfig.background_color;
+          const primaryColor = config.primary_action_color || defaultConfig.primary_action_color;
+          
+          document.documentElement.style.setProperty('--bg-color', bgColor);
+          document.documentElement.style.setProperty('--primary-color', primaryColor);
+        },
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.surface_color || defaultConfig.surface_color,
+              set: (value) => {
+                config.surface_color = value;
+                window.elementSdk.setConfig({ surface_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => config.primary_action_color || defaultConfig.primary_action_color,
+              set: (value) => {
+                config.primary_action_color = value;
+                window.elementSdk.setConfig({ primary_action_color: value });
+              }
+            },
+            {
+              get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+              set: (value) => {
+                config.secondary_action_color = value;
+                window.elementSdk.setConfig({ secondary_action_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["main_title", config.main_title || defaultConfig.main_title],
+          ["subtitle", config.subtitle || defaultConfig.subtitle],
+          ["quiz_title", config.quiz_title || defaultConfig.quiz_title]
+        ])
+      });
+    }
+
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Mobile menu toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('hidden');
+    }
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', toggleMobileMenu);
+
+    // Music functionality (note: audio won't play due to platform restrictions, but UI is functional)
+    let isPlaying = false;
+    const musicBtn = document.getElementById('musicBtn');
+    const musicIcon = document.getElementById('musicIcon');
+    const musicText = document.getElementById('musicText');
+
+    musicBtn.addEventListener('click', function() {
+      isPlaying = !isPlaying;
+      if (isPlaying) {
+        musicIcon.setAttribute('data-lucide', 'volume-x');
+        musicText.textContent = 'Pause Music';
+      } else {
+        musicIcon.setAttribute('data-lucide', 'volume-2');
+        musicText.textContent = 'Play Music';
+      }
+      lucide.createIcons();
+    });
+
+    // Quiz functionality
+    const quizQuestions = [
+      {
+        question: "What does CPM stand for in digital advertising?",
+        options: ["Cost Per Million", "Cost Per Mille (Thousand)", "Clicks Per Minute", "Cost Per Month"],
+        correct: 1
+      },
+      {
+        question: "What is the primary function of a Supply Side Platform (SSP)?",
+        options: ["Help advertisers buy ads", "Help publishers sell ad inventory", "Block fraudulent traffic", "Create ad creatives"],
+        correct: 1
+      },
+      {
+        question: "In header bidding, how do demand partners bid?",
+        options: ["Sequentially, one after another", "Simultaneously in parallel", "Only when inventory is unsold", "Through direct sales only"],
+        correct: 1
+      },
+      {
+        question: "What is Fill Rate in AdTech?",
+        options: ["Percentage of clicks on ads", "Percentage of ad requests filled with an ad", "Average time to load an ad", "Number of impressions per page"],
+        correct: 1
+      },
+      {
+        question: "What does RTB stand for?",
+        options: ["Real-Time Bidding", "Revenue Tracking Bureau", "Rate To Buyer", "Request To Broadcast"],
+        correct: 0
+      },
+      {
+        question: "According to IAB standards, what qualifies as a viewable display ad impression?",
+        options: ["100% of pixels visible for 2 seconds", "50% of pixels visible for 1 second", "Any pixels visible for any time", "75% of pixels visible for 5 seconds"],
+        correct: 1
+      },
+      {
+        question: "What is the main advantage of header bidding over waterfall?",
+        options: ["Faster page load times", "Lower implementation cost", "True competition between demand partners", "Simpler setup process"],
+        correct: 2
+      },
+      {
+        question: "What is a Private Marketplace (PMP)?",
+        options: ["An open auction for all advertisers", "An invitation-only auction for select buyers", "A physical marketplace for ads", "A type of direct sales"],
+        correct: 1
+      },
+      {
+        question: "What does eCPM measure?",
+        options: ["Cost for advertisers", "Effective revenue per 1000 impressions for publishers", "Click-through rate", "Page load speed"],
+        correct: 1
+      },
+      {
+        question: "Which organization develops industry standards for digital advertising?",
+        options: ["Google", "IAB (Interactive Advertising Bureau)", "Facebook", "Amazon"],
+        correct: 1
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+    let userAnswers = [];
+
+    function startQuiz() {
+      document.getElementById('quizStart').classList.add('hidden');
+      document.getElementById('quizQuestions').classList.remove('hidden');
+      currentQuestion = 0;
+      score = 0;
+      userAnswers = new Array(quizQuestions.length).fill(null);
+      showQuestion();
+    }
+
+    function showQuestion() {
+      const q = quizQuestions[currentQuestion];
+      document.getElementById('questionText').textContent = q.question;
+      document.getElementById('currentQ').textContent = currentQuestion + 1;
+      document.getElementById('totalQ').textContent = quizQuestions.length;
+      document.getElementById('scoreDisplay').textContent = `Score: ${score}`;
+      document.getElementById('progressBar').style.width = `${((currentQuestion + 1) / quizQuestions.length) * 100}%`;
+
+      const optionsArea = document.getElementById('optionsArea');
+      optionsArea.innerHTML = '';
+
+      q.options.forEach((option, index) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-option w-full text-left p-4 rounded-xl border-2 border-gray-200 transition-all duration-300';
+        btn.innerHTML = `<span class="font-medium">${String.fromCharCode(65 + index)}.</span> ${option}`;
+        
+        if (userAnswers[currentQuestion] === index) {
+          btn.classList.add('selected');
+        }
+        
+        btn.onclick = () => selectAnswer(index);
+        optionsArea.appendChild(btn);
+      });
+
+      // Update navigation buttons
+      document.getElementById('prevBtn').classList.toggle('hidden', currentQuestion === 0);
+      document.getElementById('nextBtn').innerHTML = currentQuestion === quizQuestions.length - 1 
+        ? 'Finish<i data-lucide="check" class="w-4 h-4 inline ml-2"></i>'
+        : 'Next<i data-lucide="arrow-right" class="w-4 h-4 inline ml-2"></i>';
+      
+      lucide.createIcons();
+    }
+
+    function selectAnswer(index) {
+      userAnswers[currentQuestion] = index;
+      const options = document.querySelectorAll('.quiz-option');
+      options.forEach((opt, i) => {
+        opt.classList.remove('selected', 'correct', 'incorrect');
+        if (i === index) {
+          opt.classList.add('selected');
+        }
+      });
+    }
+
+    function nextQuestion() {
+      if (userAnswers[currentQuestion] === null) {
+        // Show inline message instead of alert
+        const optionsArea = document.getElementById('optionsArea');
+        let msg = optionsArea.querySelector('.select-message');
+        if (!msg) {
+          msg = document.createElement('p');
+          msg.className = 'select-message text-red-500 text-sm mt-4';
+          msg.textContent = 'Please select an answer before continuing.';
+          optionsArea.appendChild(msg);
+        }
+        return;
+      }
+
+      // Calculate score
+      if (userAnswers[currentQuestion] === quizQuestions[currentQuestion].correct) {
+        score++;
+      }
+
+      if (currentQuestion < quizQuestions.length - 1) {
+        currentQuestion++;
+        showQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestion > 0) {
+        currentQuestion--;
+        showQuestion();
+      }
+    }
+
+    function showResults() {
+      document.getElementById('quizQuestions').classList.add('hidden');
+      document.getElementById('quizResults').classList.remove('hidden');
+
+      const percentage = (score / quizQuestions.length) * 100;
+      const resultIcon = document.getElementById('resultIcon');
+      const resultTitle = document.getElementById('resultTitle');
+      const resultText = document.getElementById('resultText');
+
+      if (percentage >= 80) {
+        resultIcon.className = 'w-24 h-24 rounded-full bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center mx-auto mb-6';
+        resultIcon.innerHTML = '<i data-lucide="trophy" class="w-12 h-12 text-white"></i>';
+        resultTitle.textContent = 'Excellent! 🎉';
+        resultText.textContent = 'You have a strong understanding of AdTech concepts!';
+      } else if (percentage >= 60) {
+        resultIcon.className = 'w-24 h-24 rounded-full bg-gradient-to-br from-yellow-500 to-orange-500 flex items-center justify-center mx-auto mb-6';
+        resultIcon.innerHTML = '<i data-lucide="thumbs-up" class="w-12 h-12 text-white"></i>';
+        resultTitle.textContent = 'Good Job! 👍';
+        resultText.textContent = 'You have a decent understanding, but there\'s room for improvement.';
+      } else {
+        resultIcon.className = 'w-24 h-24 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center mx-auto mb-6';
+        resultIcon.innerHTML = '<i data-lucide="book-open" class="w-12 h-12 text-white"></i>';
+        resultTitle.textContent = 'Keep Learning! 📚';
+        resultText.textContent = 'Review the content above and try again to improve your score.';
+      }
+
+      document.getElementById('finalScore').textContent = `${score} / ${quizQuestions.length} (${percentage}%)`;
+      lucide.createIcons();
+    }
+
+    function restartQuiz() {
+      document.getElementById('quizResults').classList.add('hidden');
+      document.getElementById('quizStart').classList.remove('hidden');
+    }
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d814e61476b8cf7',t:'MTc3Mjc5OTUzOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
